@@ -33,7 +33,7 @@ src/          Source code only; the data and model files it creates go in data/ 
   features/   RUL labels, condition normalisation, windowing, fitted pipeline
   models/     Random Forest / XGBoost baselines, the CNN-BiLSTM, saving and loading
   evaluation/ RMSE and NASA score
-  serving/    Scoring shared by the API and dashboard, and the FastAPI service
+  serving/    Scoring shared by the API and dashboard, the FastAPI service and the Streamlit dashboard
 tests/        Unit tests
 ```
 
@@ -161,6 +161,29 @@ test = load_split("FD001", "test")
 readings = test[test["unit"] <= 3].to_dict("records")
 r = requests.post("http://127.0.0.1:8000/predict/batch?subset=FD001", json={"readings": readings})
 r.json()["predictions"]  # unit, cycle, predicted_rul and alert for engines 1 to 3
+```
+
+### Run the fleet dashboard
+
+```bash
+streamlit run src/serving/dashboard.py
+```
+
+The dashboard shows predicted RUL and alerts for a fleet of engines: the NASA
+test engines of a subset (with their true RUL for comparison) or readings you
+upload as a CMAPSS text file or CSV. It has three tabs:
+
+- **Fleet**: every engine's predicted RUL, most urgent first, against the alert thresholds
+- **Maintenance alerts**: engines at warning or critical, with the action and a CSV download
+- **Engine detail**: one engine's predicted RUL at every cycle, from both models, against its true RUL
+
+By default it scores with the saved models in the same process. To use the
+scoring API instead, start the API and set `RUL_API_URL`:
+
+```bash
+set RUL_API_URL=http://127.0.0.1:8000        # Windows
+# export RUL_API_URL=http://127.0.0.1:8000   # macOS / Linux
+streamlit run src/serving/dashboard.py
 ```
 
 ### Run tests
