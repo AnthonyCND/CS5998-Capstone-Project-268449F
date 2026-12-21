@@ -15,7 +15,7 @@ raises maintenance alerts when predicted RUL drops below set thresholds.
 | Baselines | Random Forest, XGBoost on 30-cycle rolling-window features |
 | Advanced model | Hybrid 1D-CNN + BiLSTM on raw sensor sequences |
 | Metrics | RMSE, NASA asymmetric scoring function |
-| Serving | Dockerised FastAPI scoring service, Streamlit fleet monitoring UI |
+| Serving | FastAPI scoring service; Streamlit fleet dashboard hosted on Streamlit Community Cloud |
 
 See [docs/](docs/) for the Project Definition Document.
 
@@ -25,7 +25,7 @@ See [docs/](docs/) for the Project Definition Document.
 configs/      Experiment and pipeline configuration (YAML)
 data/         Downloaded CMAPSS files (git-ignored, created by src/data/download.py)
 docs/         Project Definition Document
-models/       Trained model files (git-ignored, created by the training scripts)
+models/       Trained models; the served CNN-BiLSTM and XGBoost files are committed
 notebooks/    Exploratory analysis notebooks
 results/      Model metrics (JSON) and test predictions (CSV)
 src/          Source code only; the data and model files it creates go in data/ and models/
@@ -85,8 +85,9 @@ python -m src.models.cnn_bilstm           # 1D-CNN + BiLSTM (CPU: about 1 hour)
 python -m src.models.cnn_bilstm --subset FD001
 ```
 
-On Windows without a GPU, install the smaller CPU build of PyTorch first:
-`pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+`requirements.txt` installs the CPU build of PyTorch. To train on an NVIDIA
+GPU, install a CUDA build from https://pytorch.org instead; GPU results differ
+slightly from CPU ones.
 
 The tree models use each sensor's latest reading plus the window statistics in
 `preprocessing.rolling_stats` (default: mean and std). To compare other
@@ -126,7 +127,9 @@ _, test, _ = load_subset("FD001")
 model.predict(test)  # unit, cycle and predicted RUL at each engine's last cycle
 ```
 
-Saved models are not committed; run the training commands above to create them.
+The CNN-BiLSTM and XGBoost models that the API and dashboard serve are
+committed in `models/`. The Random Forest models (about 250 MB) are not; run
+the training commands above to create them.
 
 ### Run the scoring API
 
@@ -169,6 +172,9 @@ r.json()["predictions"]  # unit, cycle, predicted_rul and alert for engines 1 to
 streamlit run src/serving/dashboard.py
 ```
 
+The dashboard is also hosted on Streamlit Community Cloud. On first use it
+downloads CMAPSS from NASA, which can take a minute.
+
 The dashboard shows predicted RUL and alerts for a fleet of engines: the NASA
 test engines of a subset (with their true RUL for comparison) or readings you
 upload as a CMAPSS text file or CSV. It has three tabs:
@@ -198,7 +204,7 @@ pytest
 |-----------|------|--------------|--------|
 | M1 | 4 | Project definition, repository, data acquisition pipeline | Complete |
 | M2 | 8 | EDA, sliding-window pipeline, XGBoost + 1D-CNN/BiLSTM models, architecture diagram, demo | In progress (models trained; demo to record) |
-| M3 | 12 | Final report, reproducibility checklist, Dockerised FastAPI service, Streamlit UI | Planned |
+| M3 | 12 | Final report, reproducibility checklist, FastAPI service, Streamlit dashboard on Streamlit Community Cloud | In progress |
 
 ## Data source
 

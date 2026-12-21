@@ -10,7 +10,7 @@ __pycache__/
 venv/
 env/
 
-# Data and model artefacts (re-created by scripts, never committed)
+# Data and model artefacts (re-created by scripts; only the served models are committed)
 data/*
 !data/.gitkeep
 models/*
@@ -21,6 +21,12 @@ mlruns/
 *.h5
 *.pt
 *.keras
+
+# Except the served models, so the hosted dashboard can load them (about 4 MB)
+!models/cnn_bilstm_FD001.joblib
+!models/cnn_bilstm_FD002.joblib
+!models/xgboost_FD001.joblib
+!models/xgboost_FD002.joblib
 
 # IDE / OS
 .vscode/

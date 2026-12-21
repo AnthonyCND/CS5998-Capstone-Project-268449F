@@ -13,7 +13,8 @@ import os
 import pandas as pd
 import requests
 
-from src.data.load import COLUMNS
+from src.data import download
+from src.data.load import COLUMNS, load_subset
 from src.serving.scoring import ALERT_LEVELS, Scorer
 
 
@@ -62,6 +63,16 @@ def make_client() -> LocalClient | ApiClient:
     """Use the API if ``RUL_API_URL`` is set, otherwise score locally."""
     url = os.environ.get("RUL_API_URL")
     return ApiClient(url) if url else LocalClient(Scorer.from_config(models_dir=os.environ.get("RUL_MODELS_DIR")))
+
+
+def nasa_test_engines(subset: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return a subset's NASA test readings and true final RUL, downloading CMAPSS first if needed."""
+    try:
+        _, test, rul = load_subset(subset)
+    except FileNotFoundError:
+        download.main([])
+        _, test, rul = load_subset(subset)
+    return test, rul
 
 
 def read_readings(data: bytes, name: str) -> pd.DataFrame:

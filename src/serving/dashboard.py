@@ -17,9 +17,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.data.download import main as download_data
-from src.data.load import load_subset
-from src.serving.fleet import alert_counts, fleet_table, make_client, read_readings, true_rul_by_cycle
+from src.serving.fleet import (alert_counts, fleet_table, make_client, nasa_test_engines, read_readings,
+                               true_rul_by_cycle)
 
 MODEL_LABELS = {"cnn_bilstm": "CNN-BiLSTM", "xgboost": "XGBoost"}
 ALERT_LABELS = {"critical": "⛔ Critical", "warning": "⚠️ Warning", "ok": "✅ OK"}
@@ -35,10 +34,9 @@ def client():
     return make_client()
 
 
-@st.cache_data(show_spinner="Loading NASA test engines…")
+@st.cache_data(show_spinner="Loading NASA test engines (downloading CMAPSS on first use)…")
 def nasa_fleet(subset: str) -> tuple[pd.DataFrame, pd.DataFrame]:
-    _, test, rul = load_subset(subset)
-    return test, rul
+    return nasa_test_engines(subset)
 
 
 @st.cache_data(show_spinner="Scoring engines…")
@@ -106,13 +104,8 @@ def fleet_data(subset: str) -> tuple[pd.DataFrame | None, pd.DataFrame | None]:
             return None, None
     try:
         return nasa_fleet(subset)
-    except FileNotFoundError:
-        st.warning("The CMAPSS data is not downloaded yet.")
-        if st.button("Download from NASA"):
-            with st.spinner("Downloading CMAPSS…"):
-                download_data([])
-            nasa_fleet.clear()
-            st.rerun()
+    except Exception as e:  # download failed or data unreadable
+        st.error(f"Could not load the NASA test engines: {e}. Try again later, or upload readings instead.")
         return None, None
 
 

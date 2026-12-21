@@ -93,3 +93,18 @@ def test_dashboard_runs_on_real_models(monkeypatch):
     at = AppTest.from_file(str(ROOT / "src/serving/dashboard.py"), default_timeout=180).run()
     assert not at.exception and not at.error
     assert at.metric[0].label == "Engines" and at.metric[0].value == "100"
+
+
+def test_nasa_engines_are_downloaded_when_missing(monkeypatch):
+    calls = []
+    test, rul = pd.DataFrame({"unit": [1]}), pd.DataFrame({"unit": [1], "rul": [5]})
+
+    def fake_load(subset):
+        if not calls:
+            raise FileNotFoundError("test_FD001.txt")
+        return None, test, rul
+
+    monkeypatch.setattr(fleet, "load_subset", fake_load)
+    monkeypatch.setattr(fleet.download, "main", lambda argv: calls.append(argv))
+    assert fleet.nasa_test_engines("FD001") == (test, rul)
+    assert calls == [[]]
