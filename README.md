@@ -33,6 +33,7 @@ src/          Source code only; the data and model files it creates go in data/ 
   features/   RUL labels, condition normalisation, windowing, fitted pipeline
   models/     Random Forest / XGBoost baselines, the CNN-BiLSTM, saving and loading
   evaluation/ RMSE and NASA score
+  serving/    Scoring shared by the API and dashboard, and the FastAPI service
 tests/        Unit tests
 ```
 
@@ -126,6 +127,41 @@ model.predict(test)  # unit, cycle and predicted RUL at each engine's last cycle
 ```
 
 Saved models are not committed; run the training commands above to create them.
+
+### Run the scoring API
+
+The API serves the CNN-BiLSTM (default) and XGBoost for each subset, from the
+saved models in `models/`. It flags engines whose predicted RUL is at or below
+30 cycles (`warning`) or 15 cycles (`critical`); both thresholds are set under
+`serving` in the config.
+
+```bash
+uvicorn src.serving.api:app
+```
+
+Open http://127.0.0.1:8000/docs to try it. The endpoints are:
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /predict/batch?subset=FD001` | Score whole engine histories: one prediction per engine, or per cycle with `"every_cycle": true` |
+| `POST /predict/stream?subset=FD001` | Send one new cycle for an engine; it is scored with that engine's recent cycles |
+| `GET /stream/engines` | Engines the streaming endpoint is tracking |
+| `DELETE /stream/engines/{subset}/{unit}` | Forget an engine, for example after maintenance |
+| `GET /models`, `GET /health` | Served models, alert thresholds and whether every model file is present |
+
+Add `&model=xgboost` to use XGBoost instead of the CNN-BiLSTM. Each reading has
+`unit`, `cycle`, `op_setting_1` to `op_setting_3` and `sensor_1` to `sensor_21`;
+missing sensor values are filled with training medians. For example:
+
+```python
+import requests
+from src.data.load import load_split
+
+test = load_split("FD001", "test")
+readings = test[test["unit"] <= 3].to_dict("records")
+r = requests.post("http://127.0.0.1:8000/predict/batch?subset=FD001", json={"readings": readings})
+r.json()["predictions"]  # unit, cycle, predicted_rul and alert for engines 1 to 3
+```
 
 ### Run tests
 

@@ -71,3 +71,11 @@ cnn_bilstm:
     max_epochs: 60
     # Stop after this many epochs without a better validation NASA score
     patience: 10
+
+# Scoring API and dashboard (src/serving). The first model is the default.
+serving:
+  models: [cnn_bilstm, xgboost]
+  # Alert when predicted RUL (cycles) is at or below these values
+  alerts:
+    critical: 15
+    warning: 30
