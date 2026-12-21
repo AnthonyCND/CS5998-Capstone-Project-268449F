@@ -30,6 +30,11 @@ preprocessing:
 validation:
   n_splits: 5
 
+# RUL caps compared on the validation folds (PDD Section 5); must include rul_cap.
+# Run with: python -m src.models.cap_search
+cap_search:
+  caps: [110, 120, 125, 130, 140]
+
 # Test scores are reported against NASA's true (uncapped) RUL as the primary
 # target, and against RUL capped at rul_cap for comparison
 results_dir: results

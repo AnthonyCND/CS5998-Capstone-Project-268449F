@@ -1,0 +1,189 @@
+{
+  "model": "xgboost",
+  "subset": "FD002",
+  "caps": [
+    110,
+    120,
+    125,
+    130,
+    140
+  ],
+  "near_failure_limit": 110,
+  "folds": [
+    {
+      "fold": 1,
+      "cap": 110,
+      "near_rmse": 18.305782586212672,
+      "near_nasa_mean": 9.511187207170908,
+      "uncapped_rmse": 55.10853019010938
+    },
+    {
+      "fold": 1,
+      "cap": 120,
+      "near_rmse": 20.27182387476026,
+      "near_nasa_mean": 14.78401709769077,
+      "uncapped_rmse": 51.51704399907173
+    },
+    {
+      "fold": 1,
+      "cap": 125,
+      "near_rmse": 21.084189574335166,
+      "near_nasa_mean": 17.378177613617886,
+      "uncapped_rmse": 49.96371342620033
+    },
+    {
+      "fold": 1,
+      "cap": 130,
+      "near_rmse": 22.221378377711815,
+      "near_nasa_mean": 21.56981684185684,
+      "uncapped_rmse": 48.583480905650084
+    },
+    {
+      "fold": 1,
+      "cap": 140,
+      "near_rmse": 23.952902392704033,
+      "near_nasa_mean": 30.11197850201531,
+      "uncapped_rmse": 46.25089556876475
+    },
+    {
+      "fold": 2,
+      "cap": 110,
+      "near_rmse": 17.153198745038694,
+      "near_nasa_mean": 7.942261001179784,
+      "uncapped_rmse": 55.83068442981329
+    },
+    {
+      "fold": 2,
+      "cap": 120,
+      "near_rmse": 18.769266073125383,
+      "near_nasa_mean": 12.0651185029039,
+      "uncapped_rmse": 51.98037119115762
+    },
+    {
+      "fold": 2,
+      "cap": 125,
+      "near_rmse": 19.661656514985005,
+      "near_nasa_mean": 14.6449451558958,
+      "uncapped_rmse": 50.286268427645034
+    },
+    {
+      "fold": 2,
+      "cap": 130,
+      "near_rmse": 20.35731260833357,
+      "near_nasa_mean": 18.06839429678779,
+      "uncapped_rmse": 48.693369833135826
+    },
+    {
+      "fold": 2,
+      "cap": 140,
+      "near_rmse": 22.00660254183478,
+      "near_nasa_mean": 26.68460366184975,
+      "uncapped_rmse": 46.132529378340635
+    },
+    {
+      "fold": 3,
+      "cap": 110,
+      "near_rmse": 18.390303674902686,
+      "near_nasa_mean": 10.10062955683043,
+      "uncapped_rmse": 48.87606271683598
+    },
+    {
+      "fold": 3,
+      "cap": 120,
+      "near_rmse": 20.581175903072086,
+      "near_nasa_mean": 16.260163163360172,
+      "uncapped_rmse": 45.67716887592303
+    },
+    {
+      "fold": 3,
+      "cap": 125,
+      "near_rmse": 21.534983979339078,
+      "near_nasa_mean": 20.080849919116595,
+      "uncapped_rmse": 44.24139740527286
+    },
+    {
+      "fold": 3,
+      "cap": 130,
+      "near_rmse": 22.4742827320892,
+      "near_nasa_mean": 25.062894202691222,
+      "uncapped_rmse": 43.18563737007452
+    },
+    {
+      "fold": 3,
+      "cap": 140,
+      "near_rmse": 24.36923791224089,
+      "near_nasa_mean": 36.992662386363655,
+      "uncapped_rmse": 41.181904998045695
+    },
+    {
+      "fold": 4,
+      "cap": 110,
+      "near_rmse": 16.29837844532714,
+      "near_nasa_mean": 6.216031389438865,
+      "uncapped_rmse": 66.25250303096361
+    },
+    {
+      "fold": 4,
+      "cap": 120,
+      "near_rmse": 17.66299740857726,
+      "near_nasa_mean": 9.220185831956169,
+      "uncapped_rmse": 62.36120877226881
+    },
+    {
+      "fold": 4,
+      "cap": 125,
+      "near_rmse": 18.28643758454428,
+      "near_nasa_mean": 11.59445529034004,
+      "uncapped_rmse": 60.55641020856855
+    },
+    {
+      "fold": 4,
+      "cap": 130,
+      "near_rmse": 19.02606129493661,
+      "near_nasa_mean": 13.481856519675615,
+      "uncapped_rmse": 58.820579175425735
+    },
+    {
+      "fold": 4,
+      "cap": 140,
+      "near_rmse": 20.346905339663802,
+      "near_nasa_mean": 19.885753695611086,
+      "uncapped_rmse": 55.981985210726634
+    },
+    {
+      "fold": 5,
+      "cap": 110,
+      "near_rmse": 19.22136539946642,
+      "near_nasa_mean": 10.486945554223963,
+      "uncapped_rmse": 52.355588768407884
+    },
+    {
+      "fold": 5,
+      "cap": 120,
+      "near_rmse": 20.881146524018654,
+      "near_nasa_mean": 16.584145371985535,
+      "uncapped_rmse": 49.186928055337845
+    },
+    {
+      "fold": 5,
+      "cap": 125,
+      "near_rmse": 21.847805028251013,
+      "near_nasa_mean": 21.09537935835355,
+      "uncapped_rmse": 47.876386761475715
+    },
+    {
+      "fold": 5,
+      "cap": 130,
+      "near_rmse": 22.676448701938366,
+      "near_nasa_mean": 26.4057179434875,
+      "uncapped_rmse": 46.76011322506046
+    },
+    {
+      "fold": 5,
+      "cap": 140,
+      "near_rmse": 24.276384288220274,
+      "near_nasa_mean": 38.96066532388016,
+      "uncapped_rmse": 44.741432107799895
+    }
+  ]
+}

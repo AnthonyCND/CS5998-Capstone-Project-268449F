@@ -78,8 +78,9 @@ class CNNBiLSTM(nn.Module):
 def predict(model: nn.Module, X: np.ndarray, cap: float, batch_size: int = 1024) -> np.ndarray:
     """Return RUL predictions in cycles, clipped at 0."""
     model.eval()
+    device = next(model.parameters()).device
     with torch.no_grad():
-        out = [model(torch.from_numpy(X[i : i + batch_size])) for i in range(0, len(X), batch_size)]
+        out = [model(torch.from_numpy(X[i : i + batch_size]).to(device)).cpu() for i in range(0, len(X), batch_size)]
     return np.clip(torch.cat(out).numpy() * cap, 0, None)
 
 
@@ -101,6 +102,9 @@ def train_model(
     weights from the epoch with the lowest validation NASA score, stopping after
     ``training["patience"]`` epochs without improvement. Without it, trains for
     exactly ``epochs``.
+
+    Trains on a GPU when one is available; the returned model is on the CPU.
+    GPU and CPU results differ slightly, so compare settings on one device.
     """
     validating = X_val is not None
     if not validating and not epochs:
@@ -108,7 +112,8 @@ def train_model(
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
 
-    model = CNNBiLSTM(X.shape[2], **params)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model = CNNBiLSTM(X.shape[2], **params).to(device)
     optimiser = torch.optim.Adam(model.parameters(), lr=training["learning_rate"])
     dataset = torch.utils.data.TensorDataset(torch.from_numpy(X), torch.from_numpy((y / cap).astype(np.float32)))
     loader = torch.utils.data.DataLoader(dataset, batch_size=training["batch_size"], shuffle=True, generator=generator)
@@ -120,6 +125,7 @@ def train_model(
         model.train()
         total = 0.0
         for xb, yb in loader:
+            xb, yb = xb.to(device), yb.to(device)
             optimiser.zero_grad()
             loss = loss_fn(model(xb), yb)
             loss.backward()
@@ -140,7 +146,7 @@ def train_model(
     if validating:
         model.load_state_dict(best_state)
         history["best_epoch"] = best_epoch
-    return model, history
+    return model.cpu(), history
 
 
 def run_subset(subset: str, config: dict, *, models_dir: Path | None = None) -> tuple[dict, pd.DataFrame]:

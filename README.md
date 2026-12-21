@@ -97,6 +97,22 @@ python -m src.models.baselines --rolling-stats mean std min max
 This writes `results/baselines_<subset>_mean_std_min_max.json` alongside the
 default results.
 
+### Compare RUL caps
+
+Trains every model with each cap in `cap_search.caps` (110 to 140) on the
+validation folds only, and scores all caps on the same targets: cycles with
+110 or fewer left, and every cycle against the uncapped RUL. Results go to
+`results/cap_search_<model>_<subset>.json`.
+
+```bash
+python -m src.models.cap_search
+python -m src.models.cap_search --model cnn_bilstm --subset FD001
+```
+
+The CNN-BiLSTM trains on a GPU when one is available. The committed CNN
+results were run on a Colab T4 GPU, so a CPU run gives slightly different
+numbers.
+
 ### Use a saved model
 
 ```python
