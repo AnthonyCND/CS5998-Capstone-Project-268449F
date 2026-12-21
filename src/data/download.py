@@ -32,8 +32,9 @@ def fetch_zip(url: str, timeout: int = 120) -> bytes:
 def extract_cmapss(archive: bytes, out_dir: Path) -> None:
     """Extract CMAPSS text files from an archive into a flat ``out_dir``.
 
-    The NASA repository wraps ``CMAPSSData.zip`` inside another zip, so nested
-    archives are opened recursively. Folder structure inside the archive is
+    The NASA Open Data Portal serves a flat ``CMAPSSData.zip``, while the older
+    PHM repository wrapped it inside another zip, so nested archives are opened
+    recursively. Folder structure inside the archive is
     discarded and only ``.txt`` files are written.
     """
     out_dir.mkdir(parents=True, exist_ok=True)

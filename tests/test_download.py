@@ -22,6 +22,14 @@ def test_extract_handles_nested_zip(tmp_path):
     assert not (tmp_path / "paper.pdf").exists()
 
 
+def test_extract_handles_flat_zip(tmp_path):
+    archive = _zip({name: b"1 1\n" for name in EXPECTED_FILES} | {"readme.txt": b"notes"})
+
+    extract_cmapss(archive, tmp_path)
+
+    assert verify(tmp_path) == []
+
+
 def test_verify_reports_missing_files(tmp_path):
     (tmp_path / "train_FD001.txt").write_text("1 1\n")
     missing = verify(tmp_path)

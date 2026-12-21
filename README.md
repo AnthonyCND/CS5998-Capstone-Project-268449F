@@ -49,8 +49,9 @@ pip install -r requirements.txt
 
 ### Get the data
 
-Download CMAPSS from the NASA Prognostics Data Repository and extract it to
-`data/raw/CMAPSSData/`:
+Download CMAPSS from the NASA Open Data Portal
+([CMAPSS Jet Engine Simulated Data](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data))
+and extract it to `data/raw/CMAPSSData/`:
 
 ```bash
 python -m src.data.download

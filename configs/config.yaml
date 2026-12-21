@@ -2,8 +2,8 @@
 seed: 42
 
 data:
-  # NASA Prognostics Data Repository (zip contains a nested CMAPSSData.zip)
-  url: "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip"
+  # NASA Open Data Portal
+  url: "https://data.nasa.gov/docs/legacy/CMAPSSData.zip"
   raw_dir: data/raw/CMAPSSData
   processed_dir: data/processed
   subsets: [FD001, FD002]
