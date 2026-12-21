@@ -16,9 +16,6 @@ preprocessing:
     FD001: [1, 5, 6, 10, 16, 18, 19]
     # Same list as FD001 (02_eda_fd002.ipynb); keeping sensor 6 is still to be tested
     FD002: [1, 5, 6, 10, 16, 18, 19]
-  # Z-score each sensor within its operating condition, using training statistics.
-  # Required for FD002; for FD001 (one condition) it is a plain z-score.
-  normalise_by_condition: true
   # Statistics of each sensor's window used as tree-model features, besides its
   # latest reading. Options: mean, std, min, max (PDD Section 2.2). Adding min and
   # max lowered validation scores for both baselines on FD001 and FD002, so the

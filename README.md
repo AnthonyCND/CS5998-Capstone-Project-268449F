@@ -6,6 +6,8 @@ An end-to-end predictive maintenance system that estimates the Remaining Useful
 Life of turbofan engines from multivariate sensor telemetry (NASA CMAPSS), and
 raises maintenance alerts when predicted RUL drops below set thresholds.
 
+**Live dashboard:** https://turbofan-rul-monitor.streamlit.app/
+
 ## Scope
 
 | Item | Choice |
@@ -172,8 +174,10 @@ r.json()["predictions"]  # unit, cycle, predicted_rul and alert for engines 1 to
 streamlit run src/serving/dashboard.py
 ```
 
-The dashboard is also hosted on Streamlit Community Cloud. On first use it
-downloads CMAPSS from NASA, which can take a minute.
+The dashboard is also hosted on Streamlit Community Cloud at
+https://turbofan-rul-monitor.streamlit.app/ (Python 3.12). After
+each restart it downloads CMAPSS from NASA on first use, which can take a
+minute; the app also sleeps when unused and takes a short while to wake.
 
 The dashboard shows predicted RUL and alerts for a fleet of engines: the NASA
 test engines of a subset (with their true RUL for comparison) or readings you
@@ -203,7 +207,7 @@ pytest
 | Milestone | Week | Deliverables | Status |
 |-----------|------|--------------|--------|
 | M1 | 4 | Project definition, repository, data acquisition pipeline | Complete |
-| M2 | 8 | EDA, sliding-window pipeline, XGBoost + 1D-CNN/BiLSTM models, architecture diagram, demo | In progress (models trained; demo to record) |
+| M2 | 8 | EDA, sliding-window pipeline, XGBoost + 1D-CNN/BiLSTM models, architecture diagram, demo | Complete |
 | M3 | 12 | Final report, reproducibility checklist, FastAPI service, Streamlit dashboard on Streamlit Community Cloud | In progress |
 
 ## Data source
